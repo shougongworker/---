@@ -98,6 +98,12 @@
 
     async function verifyToken() {
       try {
+        if (!/^[\x21-\x7E]+$/.test(token)) {
+          sessionStorage.removeItem("github-admin-token");
+          token = "";
+          throw new Error("Token 格式无效：请直接粘贴 GitHub 生成的完整 PAT，不要包含引号、说明文字、空格或中文字符。");
+        }
+
         const repoResponse = await fetch(
           `https://api.github.com/repos/${repoOwner}/${repoName}`,
           {
