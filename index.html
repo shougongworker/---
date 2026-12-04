@@ -199,9 +199,18 @@
       line-height: 1.6;
     }
 
-    .code-frame {
-      width: min(100%, 260px);
+    .code-guides {
+      display: grid;
+      grid-template-columns: minmax(20px, 1fr) minmax(0, 260px) minmax(20px, 1fr);
+      gap: 7px;
+      align-items: center;
+      width: min(100%, 340px);
       margin: 0 auto;
+    }
+
+    .code-frame {
+      width: 100%;
+      margin: 0;
       padding: 9px;
       border: 1px solid #e6e2d9;
       border-radius: 18px;
@@ -216,26 +225,19 @@
     }
 
     .code-guide {
-      display: grid;
-      justify-items: center;
-      gap: 2px;
-      width: min(100%, 260px);
-      margin: 0 auto 9px;
-      padding: 9px 12px;
-      border: 1px solid #e8c8a9;
-      border-radius: 13px;
-      color: var(--accent-dark);
-      background: #fff3e7;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.4;
+      margin: 0;
+      padding: 8px 1px;
+      border: 1px solid #f2a0a0;
+      border-radius: 12px;
+      color: #c40000;
+      background: #fff0f0;
+      box-shadow: 0 4px 12px rgba(196, 0, 0, .14);
+      font-size: clamp(13px, 4vw, 16px);
+      font-weight: 900;
+      line-height: 1.35;
       text-align: center;
-    }
-
-    .code-guide strong {
-      display: block;
-      color: #8e3f2d;
-      font-size: 17px;
+      text-orientation: upright;
+      writing-mode: vertical-rl;
     }
 
     .save {
@@ -487,19 +489,8 @@
         margin-bottom: 11px;
       }
 
-      .code-frame {
-        width: min(100%, 248px);
-      }
-
-      .code-guide {
-        width: min(100%, 248px);
-        margin-bottom: 8px;
-        padding: 8px 10px;
-        font-size: 13px;
-      }
-
-      .code-guide strong {
-        font-size: 16px;
+      .code-guides {
+        gap: 5px;
       }
 
       .scan-copy {
@@ -633,15 +624,15 @@
           <p class="scan-label">微信扫码 · 轻松了解</p>
           <h2 id="scan-title">对手作感兴趣？扫码聊聊</h2>
           <p class="scan-caption">先问清具体内容与合作方式，再判断是否适合自己</p>
-          <p class="code-guide">
-            <strong>长按二维码</strong>
-            直接识别，或保存后扫码
-          </p>
-          <div class="code-frame">
-            <picture>
-              <source srcset="consultation-code-v2.webp" type="image/webp">
-              <img class="code" src="consultation-code-v2.webp" width="329" height="328" alt="微信小程序咨询码" fetchpriority="high">
-            </picture>
+          <div class="code-guides" aria-label="二维码使用提示">
+            <p class="code-guide">长按图片识别二维码</p>
+            <div class="code-frame">
+              <picture>
+                <source srcset="consultation-code-v2.webp" type="image/webp">
+                <img class="code" src="consultation-code-v2.webp" width="329" height="328" alt="微信小程序咨询码" fetchpriority="high">
+              </picture>
+            </div>
+            <p class="code-guide">截图保存后微信识别</p>
           </div>
           <a class="save" href="consultation-code-v2.webp" download="手工活咨询码.webp">保存二维码到手机</a>
         </section>
