@@ -216,23 +216,26 @@
     }
 
     .code-guide {
-      margin: 12px 0 0;
-      padding: 11px 12px;
-      border: 1px solid #dce5d8;
+      display: grid;
+      justify-items: center;
+      gap: 2px;
+      width: min(100%, 260px);
+      margin: 0 auto 9px;
+      padding: 9px 12px;
+      border: 1px solid #e8c8a9;
       border-radius: 13px;
-      color: #3f5947;
-      background: #f0f5ed;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.7;
-      text-align: left;
+      color: var(--accent-dark);
+      background: #fff3e7;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.4;
+      text-align: center;
     }
 
     .code-guide strong {
       display: block;
-      margin-bottom: 2px;
-      color: #354c3c;
-      font-size: 13px;
+      color: #8e3f2d;
+      font-size: 17px;
     }
 
     .save {
@@ -264,13 +267,6 @@
       outline-offset: 4px;
     }
 
-    .scan-hint {
-      margin: 11px 0 0;
-      color: #777469;
-      font-size: 11px;
-      line-height: 1.65;
-    }
-
     .save-toast {
       position: fixed;
       z-index: 5;
@@ -292,10 +288,6 @@
     }
 
     .save-toast[hidden] {
-      display: none;
-    }
-
-    .desktop-hint {
       display: none;
     }
 
@@ -457,16 +449,6 @@
       display: block;
     }
 
-    @media (min-width: 720px) {
-      .desktop-hint {
-        display: block;
-      }
-
-      .mobile-hint {
-        display: none;
-      }
-    }
-
     @media (max-width: 719px) {
       .page {
         padding: 15px 15px 42px;
@@ -507,6 +489,17 @@
 
       .code-frame {
         width: min(100%, 248px);
+      }
+
+      .code-guide {
+        width: min(100%, 248px);
+        margin-bottom: 8px;
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+
+      .code-guide strong {
+        font-size: 16px;
       }
 
       .scan-copy {
@@ -640,19 +633,17 @@
           <p class="scan-label">微信扫码 · 轻松了解</p>
           <h2 id="scan-title">对手作感兴趣？扫码聊聊</h2>
           <p class="scan-caption">先问清具体内容与合作方式，再判断是否适合自己</p>
+          <p class="code-guide">
+            <strong>长按二维码</strong>
+            直接识别，或保存后扫码
+          </p>
           <div class="code-frame">
             <picture>
               <source srcset="consultation-code-v2.webp" type="image/webp">
               <img class="code" src="consultation-code-v2.webp" width="329" height="328" alt="微信小程序咨询码" fetchpriority="high">
             </picture>
           </div>
-          <p class="code-guide">
-            <strong>📱 手机打开本页？长按二维码</strong>
-            选择「识别图中二维码」直接咨询，或「保存图片」；也可截图后在微信「扫一扫」→「相册」中选择。另一台设备打开时，用微信扫一扫即可。
-          </p>
           <a class="save" href="consultation-code-v2.webp" download="手工活咨询码.webp">保存二维码到手机</a>
-          <p class="scan-hint mobile-hint">保存后打开微信「扫一扫」→ 从相册选择二维码</p>
-          <p class="scan-hint desktop-hint">用手机微信「扫一扫」，对准屏幕上的二维码</p>
         </section>
       </section>
       <p class="save-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
