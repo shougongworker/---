@@ -201,10 +201,10 @@
 
     .code-guides {
       display: grid;
-      grid-template-columns: minmax(20px, 1fr) minmax(0, 260px) minmax(20px, 1fr);
-      gap: 7px;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: 9px;
       align-items: center;
-      width: min(100%, 340px);
+      width: min(100%, 420px);
       margin: 0 auto;
     }
 
@@ -226,18 +226,25 @@
 
     .code-guide {
       margin: 0;
-      padding: 8px 1px;
-      border: 1px solid #f2a0a0;
+      padding: 12px 10px;
+      border: 1px solid #e85c5c;
       border-radius: 12px;
-      color: #c40000;
+      color: #a90000;
       background: #fff0f0;
-      box-shadow: 0 4px 12px rgba(196, 0, 0, .14);
-      font-size: clamp(13px, 4vw, 16px);
+      box-shadow: 0 4px 12px rgba(196, 0, 0, .16);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.65;
+      text-align: left;
+    }
+
+    .code-guide strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #c40000;
+      font-size: 15px;
       font-weight: 900;
-      line-height: 1.35;
-      text-align: center;
-      text-orientation: upright;
-      writing-mode: vertical-rl;
+      line-height: 1.45;
     }
 
     .save {
@@ -490,7 +497,18 @@
       }
 
       .code-guides {
-        gap: 5px;
+        grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+        gap: 6px;
+      }
+
+      .code-guide {
+        padding: 9px 7px;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .code-guide strong {
+        font-size: 14px;
       }
 
       .scan-copy {
@@ -625,14 +643,16 @@
           <h2 id="scan-title">对手作感兴趣？扫码聊聊</h2>
           <p class="scan-caption">先问清具体内容与合作方式，再判断是否适合自己</p>
           <div class="code-guides" aria-label="二维码使用提示">
-            <p class="code-guide">长按图片识别二维码</p>
+            <p class="code-guide">
+              <strong>手机打不开本页？长按二维码</strong>
+              选择「识别图中二维码」直接咨询，或「保存图片」；也可截图后在微信「扫一扫」→「相册」中选择。另一台设备打开时，用微信扫一扫即可。
+            </p>
             <div class="code-frame">
               <picture>
                 <source srcset="consultation-code-v2.webp" type="image/webp">
                 <img class="code" src="consultation-code-v2.webp" width="329" height="328" alt="微信小程序咨询码" fetchpriority="high">
               </picture>
             </div>
-            <p class="code-guide">截图保存后微信识别</p>
           </div>
           <a class="save" href="consultation-code-v2.webp" download="手工活咨询码.webp">保存二维码到手机</a>
         </section>
