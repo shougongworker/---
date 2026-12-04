@@ -215,6 +215,26 @@
       border-radius: 11px;
     }
 
+    .code-guide {
+      margin: 12px 0 0;
+      padding: 11px 12px;
+      border: 1px solid #dce5d8;
+      border-radius: 13px;
+      color: #3f5947;
+      background: #f0f5ed;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    .code-guide strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #354c3c;
+      font-size: 13px;
+    }
+
     .save {
       display: flex;
       min-height: 50px;
@@ -249,6 +269,30 @@
       color: #777469;
       font-size: 11px;
       line-height: 1.65;
+    }
+
+    .save-toast {
+      position: fixed;
+      z-index: 5;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+      width: min(440px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 14px;
+      color: white;
+      background: #354c3c;
+      box-shadow: 0 12px 32px rgba(32, 43, 35, .28);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .save-toast[hidden] {
+      display: none;
     }
 
     .desktop-hint {
@@ -602,11 +646,18 @@
               <img class="code" src="consultation-code-v2.webp" width="329" height="328" alt="微信小程序咨询码" fetchpriority="high">
             </picture>
           </div>
+          <p class="code-guide">
+            <strong>📱 手机打开本页？长按二维码</strong>
+            选择「识别图中二维码」直接咨询，或「保存图片」；也可截图后在微信「扫一扫」→「相册」中选择。另一台设备打开时，用微信扫一扫即可。
+          </p>
           <a class="save" href="consultation-code-v2.webp" download="手工活咨询码.webp">保存二维码到手机</a>
           <p class="scan-hint mobile-hint">保存后打开微信「扫一扫」→ 从相册选择二维码</p>
           <p class="scan-hint desktop-hint">用手机微信「扫一扫」，对准屏幕上的二维码</p>
         </section>
       </section>
+      <p class="save-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+        二维码已开始保存！保存后打开微信「扫一扫」→「相册」选择这张图片；也可以返回长按二维码识别。
+      </p>
 
       <section class="steps" aria-label="了解手工活的步骤">
         <div class="step"><span class="step-number">01</span><span>看看作品，找到喜欢的款式</span></div>
@@ -644,7 +695,18 @@
     (() => {
       const image = document.querySelector(".code");
       const saveLink = document.querySelector(".save");
+      const saveToast = document.querySelector(".save-toast");
       const source = "consultation-code-v2.webp";
+      let saveToastTimer;
+
+      saveLink.addEventListener("click", () => {
+        saveToast.hidden = false;
+        window.clearTimeout(saveToastTimer);
+        saveToastTimer = window.setTimeout(() => {
+          saveToast.hidden = true;
+        }, 6000);
+      });
+
       fetch("https://api.github.com/repos/shougongworker/---/contents/consultation-code-v2.webp?ref=main", {
         cache: "no-store"
       })
